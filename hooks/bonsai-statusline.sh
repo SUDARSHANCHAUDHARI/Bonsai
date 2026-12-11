@@ -3,7 +3,8 @@
 state="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.bonsai-active"
 [ -f "$state" ] || exit 0
 mode=$(tr -d '[:space:]' < "$state")
-[ -z "$mode" ] && exit 0
+# Only print known modes: the flag file is plain text and could carry terminal escapes.
+case "$mode" in lite|full|ultra) ;; *) exit 0 ;; esac
 if [ "$mode" = "full" ]; then
   printf '[BONSAI]'
 else
